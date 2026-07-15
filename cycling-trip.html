@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cycling trip — Sep/Oct 2025</title>
+<style>
+  :root {
+    --text-primary: #1a1a18;
+    --text-secondary: #5f5e5a;
+    --text-muted: #888780;
+    --border: rgba(0,0,0,0.1);
+    --surface-1: #f5f4f0;
+    --bg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text-primary: #e8e6de;
+      --text-secondary: #a8a69e;
+      --text-muted: #6e6c66;
+      --border: rgba(255,255,255,0.1);
+      --surface-1: #1e1e1c;
+      --bg: #141412;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+  h1 { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; }
+  .stat-row {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    margin: 0 0 8px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat { flex: 1; min-width: 80px; text-align: center; }
+  .stat-val { font-size: 18px; font-weight: 500; }
+  .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .phase-header {
+    display: flex; align-items: center; gap: 8px;
+    padding: 18px 0 8px;
+  }
+  .phase-label {
+    font-size: 11px; font-weight: 500; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--text-muted); white-space: nowrap;
+  }
+  .phase-divider { flex: 1; height: 1px; background: var(--border); }
+  .day-row {
+    display: grid; grid-template-columns: 76px 16px 1fr;
+    gap: 0 12px; padding: 2px 0;
+  }
+  .date-col { text-align: right; padding-top: 4px; }
+  .date-main { font-size: 12px; font-weight: 500; color: var(--text-secondary); line-height: 1.3; }
+  .date-day { font-size: 11px; color: var(--text-muted); line-height: 1.3; }
+  .dot-col { display: flex; flex-direction: column; align-items: center; padding-top: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .line { width: 1.5px; flex: 1; background: var(--border); min-height: 6px; margin-top: 2px; }
+  .content-col { padding-bottom: 10px; padding-top: 2px; }
+  .day-title { font-size: 13px; font-weight: 500; line-height: 1.4; }
+  .day-sub { font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-top: 2px; }
+  .train-time { font-weight: 500; color: var(--text-primary); }
+  .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .badge { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 4px; line-height: 1.6; }
+  .b-ride { background: #E1F5EE; color: #085041; }
+  .b-train { background: #E6F1FB; color: #0C447C; }
+  .b-rest { background: #F1EFE8; color: #5F5E5A; }
+  .b-yoga { background: #EEEDFE; color: #3C3489; }
+  .b-work { background: #FAEEDA; color: #633806; }
+  .b-taxi { background: #FAECE7; color: #712B13; }
+  .b-camp { background: #EAF3DE; color: #27500A; }
+  .b-hotel { background: #F1EFE8; color: #444441; }
+  @media (prefers-color-scheme: dark) {
+    .b-ride { background: #085041; color: #9FE1CB; }
+    .b-train { background: #0C447C; color: #B5D4F4; }
+    .b-rest { background: #444441; color: #D3D1C7; }
+    .b-yoga { background: #3C3489; color: #CECBF6; }
+    .b-work { background: #633806; color: #FAC775; }
+    .b-taxi { background: #712B13; color: #F5C4B3; }
+    .b-camp { background: #27500A; color: #C0DD97; }
+    .b-hotel { background: #2C2C2A; color: #D3D1C7; }
+  }
+  .note {
+    font-size: 11px; margin-top: 5px; padding: 5px 8px;
+    border-radius: 4px; line-height: 1.5; border-left: 2px solid;
+  }
+  .note-warn { background: #FCEBEB; color: #791F1F; border-color: #E24B4A; }
+  .note-tip { background: #E1F5EE; color: #085041; border-color: #1D9E75; }
+  .note-info { background: #E6F1FB; color: #0C447C; border-color: #378ADD; }
+  @media (prefers-color-scheme: dark) {
+    .note-warn { background: #501313; color: #F7C1C1; border-color: #E24B4A; }
+    .note-tip { background: #085041; color: #9FE1CB; border-color: #1D9E75; }
+    .note-info { background: #0C447C; color: #B5D4F4; border-color: #378ADD; }
+  }
+  .dc-ride { background: #1D9E75; }
+  .dc-train { background: #378ADD; }
+  .dc-rest { background: #888780; }
+  .dc-yoga { background: #7F77DD; }
+  .dc-mixed { background: #EF9F27; }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    padding: 16px 0 4px;
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
+  }
+  .leg-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-secondary); }
+  .leg-dot { width: 8px; height: 8px; border-radius: 50%; }
+</style>
+</head>
+<body>
+
+<h1>Cycling trip — Sep/Oct 2025</h1>
+<p class="subtitle">London → Atlantic coast → San Sebastián → León → Yoga retreat → Galicia → Nantes → Paris → London</p>
+
+<div class="stat-row">
+  <div class="stat"><div class="stat-val">~1,060 km</div><div class="stat-lbl">total cycling</div></div>
+  <div class="stat"><div class="stat-val">Thu 17 Sep</div><div class="stat-lbl">depart London</div></div>
+  <div class="stat"><div class="stat-val">Sun 11 Oct</div><div class="stat-lbl">back in London</div></div>
+  <div class="stat"><div class="stat-val">25 days</div><div class="stat-lbl">total trip</div></div>
+</div>
+
+<div class="phase-header"><span class="phase-label">First weekend</span><div class="phase-divider"></div></div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Thu 17</div><div class="date-day">Sep</div></div>
+  <div class="dot-col"><div class="dot dc-mixed"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">London → Nantes → Saint-Jean-de-Monts</div>
+    <div class="day-sub">Eurostar London–Paris <span class="train-time">~2.5 hrs</span> · TGV Paris–Nantes <span class="train-time">~2.5 hrs</span> · Ride: Nantes → Saint-Jean-de-Monts · 82 km / ~3.5 hrs · Loire estuary then La Vélodyssée (EV1) · flat coastal paths</div>
+    <div class="badges"><span class="badge b-train">Train ~5 hrs</span><span class="badge b-ride">82 km · 3.5 hrs</span><span class="badge b-camp">Camping Aux Coeurs Vendéens</span></div>
+  </div>
+</div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Fri 18</div><div class="date-day">Sep</div></div>
+  <div class="dot-col"><div class="dot dc-ride"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">Saint-Jean-de-Monts → La Tranche-sur-Mer</div>
+    <div class="day-sub">105 km / ~4.5 hrs · uninterrupted seaside cycling · dunes, surf villages, Marais Poitevin wetlands</div>
+    <div class="badges"><span class="badge b-ride">105 km · 4.5 hrs</span><span class="badge b-camp">Camping Les Blancs Chênes</span></div>
+  </div>
+</div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Sat 19</div><div class="date-day">Sep</div></div>
+  <div class="dot-col"><div class="dot dc-ride"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">La Tranche-sur-Mer → Rochefort via La Rochelle</div>
+    <div class="day-sub">102 km / ~4.5 hrs · Aiguillon Bay · lunch stop La Rochelle · marshy countryside to historic naval Rochefort</div>
+    <div class="badges"><span class="badge b-ride">102 km · 4.5 hrs</span><span class="badge b-camp">Camping Rochefort</span></div>
+  </div>
+</div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Sun 20</div><div class="date-day">Sep</div></div>
+  <div class="dot-col"><div class="dot dc-train"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">Rochefort → San Sebastián</div>
+    <div class="day-sub">Regional SNCF Rochefort–Hendaye <span class="train-time">~2.5 hrs</span> · Euskotren Hendaye–San Sebastián <span class="train-time">~40 min</span> · no bike bag needed on Euskotren</div>
+    <div class="badges"><span class="badge b-train">Train ~3.5 hrs</span><span class="badge b-hotel">Hotel · San Sebastián old town</span></div>
+  </div>
+</div>
+
+<div class="phase-header"><span class="phase-label">Work week 1 — San Sebastián, León & Pontevedra</span><div class="phase-divider"></div></div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Mon 21</div><div class="date-day">Sep</div></div>
+  <div class="dot-col"><div class="dot dc-rest"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">San Sebastián — rest day</div>
+    <div class="day-sub">La Concha beach · Monte Urgull walk · Pintxos evening in the old town</div>
+    <div class="badges"><span class="badge b-rest">Rest</span><span class="badge b-work">Work</span><span class="badge b-hotel">Hotel · San Sebastián</span></div>
+  </div>
+</div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Tue 22</div><div class="date-day">Sep</div></div>
+  <div class="dot-col"><div class="dot dc-mixed"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">San Sebastián → Burgos → Frómista</div>
+    <div class="day-sub">Renfe Alvia San Sebastián–Burgos <span class="train-time">~3 hrs</span>, departs ~08:57 · Ride: Burgos → Frómista · 66 km / ~2.5 hrs · Camino Frances, flat golden plains</div>
+    <div class="note note-warn">Bike must be in a bag on the Alvia. Same applies Thu 24.</div>
+    <div class="badges"><span class="badge b-train">Train ~3 hrs</span><span class="badge b-ride">66 km · 2.5 hrs</span><span class="badge b-work">Work</span><span class="badge b-camp">Camping Camino de Santiago</span></div>
+  </div>
+</div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Wed 23</div><div class="date-day">Sep</div></div>
+  <div class="dot-col"><div class="dot dc-ride"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">Frómista → León</div>
+    <div class="day-sub">110 km / ~4.5 hrs · open horizons, tiny stone villages, almost no traffic · biggest single ride day of the trip · 5am start recommended to ride before and after work</div>
+    <div class="badges"><span class="badge b-ride">110 km · 4.5 hrs</span><span class="badge b-work">Work</span><span class="badge b-hotel">Hotel · León city centre</span></div>
+  </div>
+</div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Thu 24</div><div class="date-day">Sep</div></div>
+  <div class="dot-col"><div class="dot dc-train"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">León → Pontevedra</div>
+    <div class="day-sub">Renfe Alvia León–Pontevedra <span class="train-time">~6.5 hrs</span> · through Galicia, genuinely scenic · arrive early evening · work from the train</div>
+    <div class="badges"><span class="badge b-train">Train ~6.5 hrs</span><span class="badge b-work">Work</span><span class="badge b-camp">Camping · Pontevedra</span></div>
+  </div>
+</div>
+
+<div class="phase-header"><span class="phase-label">Week off — yoga retreat</span><div class="phase-divider"></div></div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Fri 25</div><div class="date-day">Sep</div></div>
+  <div class="dot-col"><div class="dot dc-train"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">Pontevedra → Porto → Coimbra</div>
+    <div class="day-sub">Pontevedra–Vigo local <span class="train-time">~15 min</span> · CP Celta Vigo–Porto <span class="train-time">~2 hrs</span> · CP Porto–Coimbra <span class="train-time">~1 hr</span> · arrive mid-afternoon · ancient university city, Joanina Library, Fado Coimbra evening</div>
+    <div class="badges"><span class="badge b-train">Train ~3.5 hrs</span><span class="badge b-hotel">Hotel · Coimbra riverfront</span></div>
+  </div>
+</div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Sat 26</div><div class="date-day">Sep</div></div>
+  <div class="dot-col"><div class="dot dc-mixed"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">Coimbra → Fajão · arrive for afternoon retreat session</div>
+    <div class="day-sub">Option A — Ride full route: 68 km / ~4 hrs · Ceira River valley then 800–900m mountain climb · Option B — Ride to Góis (50 km / ~2.5 hrs) then taxi Góis→Fajão (~20 min, ~€15) · Option C — Taxi all the way (~1 hr, ~€40–60)</div>
+    <div class="note note-tip">Pre-book a Góis taxi before leaving the UK. The climb from Góis is 600m in 15 km — hard on a loaded bike.</div>
+    <div class="badges"><span class="badge b-ride">Option A: 68 km · 4 hrs</span><span class="badge b-taxi">Option B/C: taxi available</span><span class="badge b-hotel">Yoga retreat · Fajão</span></div>
+  </div>
+</div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Sun 27 –</div><div class="date-day">Wed 30 Sep</div></div>
+  <div class="dot-col"><div class="dot dc-yoga"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">Yoga retreat — Fajão</div>
+    <div class="day-sub">Ancient schist stone village · Serra do Açor · complete silence · you have cycled ~535 km and worked a full week</div>
+    <div class="badges"><span class="badge b-yoga">Yoga</span><span class="badge b-hotel">Yoga retreat · Fajão</span></div>
+  </div>
+</div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Thu 1</div><div class="date-day">Oct</div></div>
+  <div class="dot-col"><div class="dot dc-mixed"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">Fajão → Porto</div>
+    <div class="day-sub">Morning yoga session · Option A — Ride Fajão→Coimbra: 71 km / ~3.5 hrs mostly downhill, then train Coimbra–Porto <span class="train-time">~1 hr</span> · Option B — Taxi Fajão→Coimbra (~1 hr, ~€40), then train to Porto</div>
+    <div class="badges"><span class="badge b-yoga">Morning yoga</span><span class="badge b-ride">Option A: 71 km · 3.5 hrs</span><span class="badge b-taxi">Option B: taxi</span><span class="badge b-hotel">Hotel · Porto</span></div>
+  </div>
+</div>
+
+<div class="phase-header"><span class="phase-label">Second weekend — Galician coast</span><div class="phase-divider"></div></div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Fri 2</div><div class="date-day">Oct</div></div>
+  <div class="dot-col"><div class="dot dc-ride"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">Porto → Viana do Castelo</div>
+    <div class="day-sub">~75 km / ~3.5 hrs · beautiful Atlantic coastal route heading north · flat to rolling · entering the Minho region</div>
+    <div class="badges"><span class="badge b-ride">~75 km · 3.5 hrs</span><span class="badge b-camp">Camping · Viana do Castelo</span></div>
+  </div>
+</div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Sat 3</div><div class="date-day">Oct</div></div>
+  <div class="dot-col"><div class="dot dc-ride"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">Viana do Castelo → Baiona</div>
+    <div class="day-sub">~70 km / ~3 hrs · cross into Galicia · rugged Atlantic cliffs · Portuguese Camino Coastal · Baiona is a beautiful medieval port town</div>
+    <div class="badges"><span class="badge b-ride">~70 km · 3 hrs</span><span class="badge b-camp">Camping · Baiona</span></div>
+  </div>
+</div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Sun 4</div><div class="date-day">Oct</div></div>
+  <div class="dot-col"><div class="dot dc-ride"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">Baiona → Pontevedra</div>
+    <div class="day-sub">~50 km / ~2.5 hrs · gentle rolling Galician coast · eucalyptus forests and stone hamlets · closing the loop — you passed through Pontevedra on Thu 24</div>
+    <div class="badges"><span class="badge b-ride">~50 km · 2.5 hrs</span><span class="badge b-camp">Camping · Pontevedra</span></div>
+  </div>
+</div>
+
+<div class="phase-header"><span class="phase-label">Work week 2 — San Sebastián & Bordeaux</span><div class="phase-divider"></div></div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Mon 5</div><div class="date-day">Oct</div></div>
+  <div class="dot-col"><div class="dot dc-train"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">Pontevedra → San Sebastián</div>
+    <div class="day-sub">Rest morning · afternoon train Pontevedra–San Sebastián via Vigo <span class="train-time">~3.5 hrs</span> · back where work week 1 began</div>
+    <div class="badges"><span class="badge b-train">Train ~3.5 hrs</span><span class="badge b-work">Work</span><span class="badge b-hotel">Hotel · San Sebastián</span></div>
+  </div>
+</div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Tue 6</div><div class="date-day">Oct</div></div>
+  <div class="dot-col"><div class="dot dc-ride"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">San Sebastián → Bayonne</div>
+    <div class="day-sub">~50 km / ~2.5 hrs · flat Basque country across the French border · following the coast and the Nive river</div>
+    <div class="badges"><span class="badge b-ride">~50 km · 2.5 hrs</span><span class="badge b-work">Work</span><span class="badge b-hotel">Hotel · Bayonne</span></div>
+  </div>
+</div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Wed 7</div><div class="date-day">Oct</div></div>
+  <div class="dot-col"><div class="dot dc-train"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">Bayonne → Bordeaux</div>
+    <div class="day-sub">TGV Bayonne–Bordeaux <span class="train-time">~2 hrs</span> · arrive late morning · easy afternoon on the Bordeaux waterfront</div>
+    <div class="badges"><span class="badge b-train">Train ~2 hrs</span><span class="badge b-work">Work</span><span class="badge b-camp">Camping · Bordeaux outskirts</span></div>
+  </div>
+</div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Thu 8</div><div class="date-day">Oct</div></div>
+  <div class="dot-col"><div class="dot dc-ride"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">Bordeaux → Saintes</div>
+    <div class="day-sub">~75 km / ~3.5 hrs · north through vineyard country then the Charente valley · Saintes: Roman amphitheatre, triumphal arch, medieval old town, excellent riverside campsites</div>
+    <div class="note note-tip">Saintes is one of the great overlooked towns of southwest France — well worth an evening wander after pitching up.</div>
+    <div class="badges"><span class="badge b-ride">~75 km · 3.5 hrs</span><span class="badge b-work">Work</span><span class="badge b-camp">Camping · Saintes riverside</span></div>
+  </div>
+</div>
+
+<div class="phase-header"><span class="phase-label">Final weekend — Nantes & Paris</span><div class="phase-divider"></div></div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Fri 9</div><div class="date-day">Oct</div></div>
+  <div class="dot-col"><div class="dot dc-ride"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">Saintes → Nantes</div>
+    <div class="day-sub">~80 km / ~3.5 hrs · north through the Vendée, flat Loire country · arrive Nantes with the afternoon free · Machines de l'Île, the château, the arts district · good dinner</div>
+    <div class="badges"><span class="badge b-ride">~80 km · 3.5 hrs</span><span class="badge b-hotel">Hotel · Nantes</span></div>
+  </div>
+</div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Sat 10</div><div class="date-day">Oct</div></div>
+  <div class="dot-col"><div class="dot dc-train"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">Nantes → Paris</div>
+    <div class="day-sub">TGV Nantes–Paris <span class="train-time">~2 hrs</span> · arrive late morning · full day in Paris — lunch, a walk, dinner</div>
+    <div class="badges"><span class="badge b-train">Train ~2 hrs</span><span class="badge b-hotel">Hotel · Paris</span></div>
+  </div>
+</div>
+
+<div class="day-row">
+  <div class="date-col"><div class="date-main">Sun 11</div><div class="date-day">Oct</div></div>
+  <div class="dot-col"><div class="dot dc-train"></div><div class="line"></div></div>
+  <div class="content-col">
+    <div class="day-title">Paris → London</div>
+    <div class="day-sub">Eurostar Paris–London <span class="train-time">~2.5 hrs</span> · home for Sunday evening</div>
+    <div class="badges"><span class="badge b-train">Eurostar ~2.5 hrs</span></div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="leg-item"><div class="leg-dot" style="background:#1D9E75"></div>Cycling</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#378ADD"></div>Train</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#EF9F27"></div>Mixed</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#7F77DD"></div>Yoga</div>
+  <div class="leg-item"><div class="leg-dot" style="background:#888780"></div>Rest</div>
+</div>
+
+</body>
+</html>
